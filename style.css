@@ -248,24 +248,25 @@ a {
 }
 
 .lineup {
-	--skin: clamp(140px, 19vw, 340px);
+	--tall: clamp(170px, 20vw, 386px);
 	display: flex;
 	width: max-content;
 	padding: 0;
 	list-style: none;
 }
 
-/* Five skins take up the screen plus one skin, so a skin is gone before it comes back. */
+/* The row is always wider than the screen plus one skin, so a skin is gone before it comes back. */
 .lineup li {
 	flex: none;
-	width: max(var(--skin) + 12px, (100vw + var(--skin)) / 5);
+	min-width: calc((100vw + var(--tall)) / 12);
+	padding-inline: clamp(5px, 0.7vw, 14px);
 }
 
 .lineup img {
-	height: calc(var(--skin) * 1.08);
-	width: var(--skin);
+	height: var(--tall);
+	width: auto;
+	max-width: none;
 	margin-inline: auto;
-	object-fit: contain;
 }
 
 .lineup span {
@@ -280,7 +281,7 @@ a {
 }
 
 .lineup.moving {
-	animation: slide 24s linear infinite;
+	animation: slide 40s linear infinite;
 }
 
 .belt:hover .lineup {
