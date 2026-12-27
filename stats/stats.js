@@ -155,6 +155,8 @@ $('login').addEventListener('submit', async (event) => {
 	}
 });
 
+$('open').disabled = false;
+
 $('lock').addEventListener('click', () => {
 	sessionStorage.removeItem('stats-key');
 	location.reload();

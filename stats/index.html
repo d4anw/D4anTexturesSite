@@ -6,7 +6,7 @@
 	<title>Downloads | D4AN Textures</title>
 	<meta name="robots" content="noindex">
 	<link rel="icon" type="image/png" href="../images/favicon.png">
-	<link rel="stylesheet" href="../style.css">
+	<link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
 	<main class="stats wrap">
@@ -15,13 +15,13 @@
 			<strong id="updated" role="status"></strong>
 		</div>
 
-		<form class="board dark" id="login">
+		<form class="board dark" id="login" method="post" onsubmit="return false">
 			<h1>Admin</h1>
 			<input type="text" name="username" value="admin" autocomplete="username" hidden>
 			<label for="password">Password</label>
 			<div class="login-row">
 				<input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
-				<button type="submit" id="open">Open</button>
+				<button type="submit" id="open" disabled>Open</button>
 			</div>
 			<p class="wrong" id="wrong" role="alert"></p>
 		</form>
@@ -56,6 +56,6 @@
 			<button type="button" class="plain" id="lock">Lock</button>
 		</section>
 	</main>
-	<script type="module" src="stats.js"></script>
+	<script type="module" src="stats.js?v=2"></script>
 </body>
 </html>
