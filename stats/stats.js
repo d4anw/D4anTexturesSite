@@ -44,14 +44,13 @@ async function newest(history) {
 	}
 }
 
-// The total at a moment: the last point before it. Points are only saved when the total changes.
+// The total at a moment. Between two points the downloads are spread evenly over the time.
 function totalAt(points, time) {
-	let total = points[0].total;
-	for (const point of points) {
-		if (point.time > time) break;
-		total = point.total;
-	}
-	return total;
+	const next = points.findIndex((p) => p.time > time);
+	if (next === 0) return points[0].total;
+	if (next < 0) return points.at(-1).total;
+	const [a, b] = [points[next - 1], points[next]];
+	return Math.round(a.total + (b.total - a.total) * ((time - a.time) / (b.time - a.time)));
 }
 
 function between(points, from, to) {
@@ -120,6 +119,8 @@ async function show(history) {
 
 	const started = points[0].time;
 	const now = new Date();
+	// The last time the total was looked at and had not changed.
+	if (history.checked) points.push({ time: new Date(history.checked), total: points.at(-1).total });
 	points.push({ time: now, total });
 	const days = Array.from({ length: DAYS }, (_, i) => {
 		const date = midnight(DAYS - 1 - i);
@@ -132,7 +133,7 @@ async function show(history) {
 	$('today').textContent = sum(1);
 	$('week').textContent = sum(7);
 	$('month').textContent = sum(DAYS);
-	$('note').textContent = `${live ? 'The total comes from GitHub.' : 'GitHub is not answering right now, so these are the last known numbers. This fixes itself within an hour.'} Daily numbers are saved about every hour and started on ${dayName(started)}. Someone who downloads twice counts twice.`;
+	$('note').textContent = `${live ? 'The total comes from GitHub.' : 'GitHub is not answering right now, so these are the last known numbers. This fixes itself within an hour.'} Daily numbers started on ${dayName(started)}. Downloads between two saves are spread over that time, so a day can be a few off. Someone who downloads twice counts twice.`;
 }
 
 // The key stays in this tab only, so a refresh doesn't ask again.

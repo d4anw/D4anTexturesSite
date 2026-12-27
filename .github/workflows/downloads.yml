@@ -2,7 +2,10 @@ name: Save download count
 
 on:
   schedule:
-    - cron: "13,43 * * * *"
+    # GitHub skips some of these when it is busy, so ask more often than needed.
+    - cron: "7,22,37,52 * * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

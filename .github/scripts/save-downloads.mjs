@@ -1,6 +1,6 @@
-// Adds the current download total to the encrypted history when it has changed.
+// Saves the current download total, and when it was looked at, in the encrypted history.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { count, lock, openHistory, openKey } from '../../stats/vault.mjs';
+import { count, lock, openHistory } from '../../stats/vault.mjs';
 
 const file = process.argv[2];
 const { STATS_KEY, STATS_PASSWORD, GITHUB_TOKEN, RELEASES_URL } = process.env;
@@ -21,21 +21,20 @@ try {
 }
 
 let history = { points: [] };
-let samePassword = false;
 if (saved?.points) {
 	history = saved; // from before there was a password
 } else if (saved) {
 	history = await openHistory(saved, STATS_KEY);
-	samePassword = await openKey(saved, STATS_PASSWORD).then(() => true, () => false);
 }
 
-const changed = history.points.at(-1)?.total !== total;
-if (changed) history.points.push({ time: new Date().toISOString(), total });
-const newVersions = JSON.stringify(history.versions) !== JSON.stringify(versions);
-history.versions = versions;
-if (changed || newVersions || !samePassword) {
-	writeFileSync(file, JSON.stringify(await lock(history, STATS_KEY, STATS_PASSWORD)));
-	console.log('Saved');
-} else {
-	console.log('Nothing new');
+const now = new Date().toISOString();
+const last = history.points.at(-1);
+if (last?.total !== total) {
+	// Close the quiet time first, so the page knows the new downloads came after it.
+	if (last && history.checked > last.time) history.points.push({ time: history.checked, total: last.total });
+	history.points.push({ time: now, total });
 }
+history.checked = now;
+history.versions = versions;
+writeFileSync(file, JSON.stringify(await lock(history, STATS_KEY, STATS_PASSWORD)));
+console.log('Saved');
