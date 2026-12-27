@@ -4,15 +4,15 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>D4AN Textures for Stumble Cups</title>
-	<meta name="description" content="Texture packs, custom skin looks and your own map colours for Stumble Cups on Windows, in one download.">
+	<meta name="description" content="Colour presets for 6 maps, custom skin looks and your own map colours for Stumble Cups on Windows, in one download.">
 	<meta name="theme-color" content="#ff9628">
 	<meta property="og:title" content="D4AN Textures for Stumble Cups">
-	<meta property="og:description" content="Texture packs, custom skin looks and your own map colours, in one download.">
+	<meta property="og:description" content="Colour presets for 6 maps, custom skin looks and your own map colours, in one download.">
 	<meta property="og:image" content="https://d4antextures.site/images/share.png">
 	<meta property="og:url" content="https://d4antextures.site/">
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" type="image/png" href="images/favicon.png">
-	<link rel="stylesheet" href="style.css?v=7">
+	<link rel="stylesheet" href="style.css?v=8">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-50Z2363Q9F"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
@@ -27,37 +27,45 @@
 			<div class="wrap">
 				<div class="intro">
 					<h1><img class="logo" src="images/logo.webp" width="1100" height="479" alt="D4AN Textures"></h1>
-					<p class="lead">Change how Stumble Cups looks. Every pack and skin is in one app, and you can colour the maps yourself.</p>
+					<p class="lead">Change how Stumble Cups looks. Presets and skin looks are in one app, and you can colour the maps yourself.</p>
 					<a class="download" id="download" href="https://github.com/d4anw/D4AN-Textures/releases/latest/download/D4anTextures.exe">Download</a>
-					<p class="facts">Windows, <span id="version">v1.2</span>, 61 MB, free</p>
+					<p class="facts">Windows, <span id="version">v1.4</span>, 61 MB, free</p>
 				</div>
 			</div>
 		</section>
 
 		<section class="make dark">
 			<div class="wrap">
-				<img src="images/make-your-own.webp" width="992" height="566" alt="The Make your own screen: a preview of Block Dash above a colour for each part of the map">
+				<img src="images/make-your-own-2.webp" width="992" height="574" alt="The Make your own screen: a preview of Block Dash with see-through blocks and light outlines, above a colour for each part of the map">
 				<div>
 					<h2>Make your own</h2>
-					<p>Pick a colour for the blocks, floor, lines and sky, and watch the preview change. It works on Block Dash, Block Dash Legendary, Laser Tracer and Lava Land.</p>
-					<p>You can also start from one of the packs and only change the parts you want.</p>
+					<p>Pick a colour for the blocks, floor, lines and sky, and watch the preview change. It works on Block Dash, Block Dash Legendary, Cups Dash, Laser Dash, Laser Tracer and Lava Land.</p>
+					<p>Make the blocks see-through and keep their outlines, as thick as you like. You can also start from a preset and only change the parts you want.</p>
 				</div>
 			</div>
 		</section>
 
 		<section class="packs">
 			<div class="wrap">
-				<div class="shot" id="shot">
-					<img class="on" src="images/pack-red-2.webp" alt="Block Dash with a dark red floor, red grid lines and a red sky">
-					<img src="images/pack-number-1.webp" alt="Block Dash with a navy floor, white grid lines and a dark blue city" loading="lazy">
-					<img src="images/pack-black-white.webp" alt="Block Dash in black with white grid lines and a white city" loading="lazy">
-					<img src="images/pack-potato.webp" alt="Block Dash with a plain purple floor and a flat magenta sky" loading="lazy">
-				</div>
-				<div class="choices" id="choices" role="group" aria-label="Texture pack to preview">
-					<button type="button" aria-pressed="true">Red</button>
-					<button type="button" aria-pressed="false">#1 Pack</button>
-					<button type="button" aria-pressed="false">Black &amp; White</button>
-					<button type="button" aria-pressed="false">Potato</button>
+				<h2>20 presets for 6 maps</h2>
+				<p>Tick one and it colours every map. These are 8 of them.</p>
+				<ul class="maps" id="maps">
+					<li><img src="images/presets/galaxy-block.webp" width="720" height="405" alt="" data-map="block"><span>Block Dash</span></li>
+					<li><img src="images/presets/galaxy-legendary.webp" width="720" height="405" alt="" data-map="legendary"><span>Block Dash Legendary</span></li>
+					<li><img src="images/presets/galaxy-cups.webp" width="720" height="405" alt="" data-map="cups"><span>Cups Dash</span></li>
+					<li><img src="images/presets/galaxy-laserdash.webp" width="720" height="405" alt="" data-map="laserdash"><span>Laser Dash</span></li>
+					<li><img src="images/presets/galaxy-laser.webp" width="720" height="405" alt="" data-map="laser"><span>Laser Tracer</span></li>
+					<li><img src="images/presets/galaxy-lava.webp" width="720" height="405" alt="" data-map="lava"><span>Lava Land</span></li>
+				</ul>
+				<div class="choices" id="choices" role="group" aria-label="Preset to preview">
+					<button type="button" aria-pressed="true">Galaxy</button>
+					<button type="button" aria-pressed="false">Red</button>
+					<button type="button" aria-pressed="false">Blue</button>
+					<button type="button" aria-pressed="false">Mint</button>
+					<button type="button" aria-pressed="false">Pink</button>
+					<button type="button" aria-pressed="false">Cotton Candy</button>
+					<button type="button" aria-pressed="false">Fire and Ice</button>
+					<button type="button" aria-pressed="false">Black and Gold</button>
 				</div>
 			</div>
 		</section>
@@ -93,7 +101,7 @@
 					</li>
 					<li>
 						<h3>Pick what you want</h3>
-						<p>Tick a pack, choose a skin look, or make your own.</p>
+						<p>Tick a preset, choose a skin look, or make your own.</p>
 					</li>
 					<li>
 						<h3>Apply to game</h3>
@@ -125,17 +133,23 @@
 	</footer>
 
 	<script>
-		const shots = [...document.querySelectorAll('#shot img')];
+		const maps = [...document.querySelectorAll('#maps img')];
 		const choices = [...document.querySelectorAll('#choices button')];
-		function show(index) {
-			shots.forEach((img, i) => {
-				img.classList.toggle('on', i === index);
-				img.setAttribute('aria-hidden', i !== index);
-			});
+		let picked = 0;
+		async function show(index) {
+			picked = index;
 			choices.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+			const name = choices[index].textContent.toLowerCase().replaceAll(' ', '-');
+			const urls = maps.map((img) => `images/presets/${name}-${img.dataset.map}.webp`);
+			// All six change at the same moment, once they are here.
+			await Promise.allSettled(urls.map((url) => {
+				const img = new Image();
+				img.src = url;
+				return img.decode();
+			}));
+			if (picked === index) maps.forEach((img, i) => { img.src = urls[i]; });
 		}
 		choices.forEach((button, i) => button.addEventListener('click', () => show(i)));
-		show(0);
 
 		// The skins slide by without an end: the row twice, moving one row's width.
 		const lineup = document.querySelector('.lineup');
