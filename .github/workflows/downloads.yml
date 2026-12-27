@@ -2,7 +2,7 @@ name: Save download count
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch:
 
 permissions:

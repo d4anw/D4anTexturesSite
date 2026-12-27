@@ -1,9 +1,9 @@
-import { openHistory, openKey } from './vault.mjs';
+import { count, openHistory, openKey } from './vault.mjs?v=3';
 
 const RELEASES = 'https://api.github.com/repos/d4anw/D4AN-Textures/releases?per_page=100';
 const HISTORY = 'https://raw.githubusercontent.com/d4anw/D4anTexturesSite/stats/downloads.json';
-const FILE = /\.exe$/i;
 const DAYS = 30;
+const FRESH = 2 * 60 * 1000;
 
 const $ = (id) => document.getElementById(id);
 const number = (n) => n.toLocaleString('en');
@@ -20,6 +20,28 @@ async function get(url) {
 	const response = await fetch(url, { cache: 'no-cache' });
 	if (!response.ok) throw new Error(`${url}: ${response.status}`);
 	return response.json();
+}
+
+// GitHub answers 60 times an hour per internet connection, so a refresh reuses the last
+// answer for two minutes. When GitHub says no, the newest numbers we know are shown.
+async function newest(history) {
+	let known = null;
+	try {
+		known = JSON.parse(localStorage.getItem('downloads'));
+	} catch {}
+	const age = known ? Date.now() - known.time : Infinity;
+	if (age >= 0 && age < FRESH) return { ...known, live: true };
+	try {
+		const now = { ...count(await get(RELEASES)), time: Date.now() };
+		try {
+			localStorage.setItem('downloads', JSON.stringify(now));
+		} catch {}
+		return { ...now, live: true };
+	} catch {
+		const last = history.points.at(-1);
+		const saved = { total: last.total, versions: history.versions ?? [], time: Date.parse(last.time) };
+		return { ...(known?.total >= saved.total ? known : saved), live: false };
+	}
 }
 
 // The total at a moment: the last point before it. Points are only saved when the total changes.
@@ -88,21 +110,13 @@ async function show(history) {
 	$('board').hidden = false;
 	$('updated').textContent = 'Loading…';
 	const points = history.points.map((p) => ({ time: new Date(p.time), total: p.total }));
-	const releases = await get(RELEASES).catch(() => null);
-
-	let total = points.at(-1).total;
-	if (releases) {
-		total = 0;
-		for (const release of releases) {
-			const count = release.assets.filter((a) => FILE.test(a.name)).reduce((sum, a) => sum + a.download_count, 0);
-			total += count;
-			$('versions').append(row(release.tag_name, new Date(release.published_at).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }), number(count)));
-		}
+	const { total, versions, time, live } = await newest(history);
+	for (const version of versions) {
+		$('versions').append(row(version.name, new Date(version.released).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }), number(version.count)));
 	}
 	$('total').textContent = number(total);
-	$('updated').textContent = releases
-		? `Live, ${new Date().toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false })}`
-		: 'Last saved numbers';
+	const clock = new Date(time).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+	$('updated').textContent = live ? `Live, ${clock}` : `Saved ${dayName(new Date(time))}, ${clock}`;
 
 	const started = points[0].time;
 	const now = new Date();
@@ -118,7 +132,7 @@ async function show(history) {
 	$('today').textContent = sum(1);
 	$('week').textContent = sum(7);
 	$('month').textContent = sum(DAYS);
-	$('note').textContent = `The total is live from GitHub. Daily numbers are saved every hour and started on ${dayName(started)}. Someone who downloads twice counts twice.`;
+	$('note').textContent = `${live ? 'The total comes from GitHub.' : 'GitHub is not answering right now, so these are the last known numbers. This fixes itself within an hour.'} Daily numbers are saved about every hour and started on ${dayName(started)}. Someone who downloads twice counts twice.`;
 }
 
 // The key stays in this tab only, so a refresh doesn't ask again.

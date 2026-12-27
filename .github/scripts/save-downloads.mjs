@@ -1,6 +1,6 @@
 // Adds the current download total to the encrypted history when it has changed.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { lock, openHistory, openKey } from '../../stats/vault.mjs';
+import { count, lock, openHistory, openKey } from '../../stats/vault.mjs';
 
 const file = process.argv[2];
 const { STATS_KEY, STATS_PASSWORD, GITHUB_TOKEN, RELEASES_URL } = process.env;
@@ -11,10 +11,7 @@ if (GITHUB_TOKEN) headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
 const response = await fetch(RELEASES_URL || 'https://api.github.com/repos/d4anw/D4AN-Textures/releases?per_page=100', { headers });
 if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
 
-const total = (await response.json())
-	.flatMap((release) => release.assets)
-	.filter((asset) => /\.exe$/i.test(asset.name))
-	.reduce((sum, asset) => sum + asset.download_count, 0);
+const { total, versions } = count(await response.json());
 
 let saved = null;
 try {
@@ -34,7 +31,9 @@ if (saved?.points) {
 
 const changed = history.points.at(-1)?.total !== total;
 if (changed) history.points.push({ time: new Date().toISOString(), total });
-if (changed || !samePassword) {
+const newVersions = JSON.stringify(history.versions) !== JSON.stringify(versions);
+history.versions = versions;
+if (changed || newVersions || !samePassword) {
 	writeFileSync(file, JSON.stringify(await lock(history, STATS_KEY, STATS_PASSWORD)));
 	console.log('Saved');
 } else {

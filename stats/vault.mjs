@@ -31,6 +31,16 @@ export async function lock(history, keyText, password) {
 	};
 }
 
+// The downloads of the app in GitHub's list of releases.
+export function count(releases) {
+	const versions = releases.map((release) => ({
+		name: release.tag_name,
+		released: release.published_at,
+		count: release.assets.filter((a) => /\.exe$/i.test(a.name)).reduce((sum, a) => sum + a.download_count, 0),
+	}));
+	return { total: versions.reduce((sum, v) => sum + v.count, 0), versions };
+}
+
 // Throws when the password is wrong.
 export async function openKey(file, password) {
 	return pack(await decrypt(await passwordKey(password, unpack(file.salt)), file.key));
