@@ -1,3 +1,5 @@
+import { openHistory, openKey } from './vault.mjs';
+
 const RELEASES = 'https://api.github.com/repos/d4anw/D4AN-Textures/releases?per_page=100';
 const HISTORY = 'https://raw.githubusercontent.com/d4anw/D4anTexturesSite/stats/downloads.json';
 const FILE = /\.exe$/i;
@@ -81,36 +83,26 @@ function draw(days) {
 	$('from').textContent = dayName(days[0].date);
 }
 
-async function main() {
-	const [releases, history] = await Promise.allSettled([get(RELEASES), get(HISTORY)]);
-	const points = history.status === 'fulfilled'
-		? history.value.points.map((p) => ({ time: new Date(p.time), total: p.total }))
-		: [];
+async function show(history) {
+	$('login').hidden = true;
+	$('board').hidden = false;
+	$('updated').textContent = 'Loading…';
+	const points = history.points.map((p) => ({ time: new Date(p.time), total: p.total }));
+	const releases = await get(RELEASES).catch(() => null);
 
-	let total = points.length ? points.at(-1).total : null;
-	if (releases.status === 'fulfilled') {
+	let total = points.at(-1).total;
+	if (releases) {
 		total = 0;
-		for (const release of releases.value) {
+		for (const release of releases) {
 			const count = release.assets.filter((a) => FILE.test(a.name)).reduce((sum, a) => sum + a.download_count, 0);
 			total += count;
 			$('versions').append(row(release.tag_name, new Date(release.published_at).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }), number(count)));
 		}
 	}
-	if (total === null) {
-		$('updated').textContent = 'GitHub did not answer. Try again in a few minutes.';
-		return;
-	}
-
 	$('total').textContent = number(total);
-	$('updated').textContent = releases.status === 'fulfilled'
+	$('updated').textContent = releases
 		? `Live, ${new Date().toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false })}`
 		: 'Last saved numbers';
-
-	if (!points.length) {
-		$('note').textContent = 'Daily numbers start after the first hourly check.';
-		draw(Array.from({ length: DAYS }, (_, i) => ({ date: midnight(DAYS - 1 - i), count: null })));
-		return;
-	}
 
 	const started = points[0].time;
 	const now = new Date();
@@ -129,4 +121,41 @@ async function main() {
 	$('note').textContent = `The total is live from GitHub. Daily numbers are saved every hour and started on ${dayName(started)}. Someone who downloads twice counts twice.`;
 }
 
-main();
+// The key stays in this tab only, so a refresh doesn't ask again.
+const remembered = sessionStorage.getItem('stats-key');
+if (remembered) {
+	$('login').hidden = true;
+	get(HISTORY).then((file) => openHistory(file, remembered)).then(show).catch(() => {
+		sessionStorage.removeItem('stats-key');
+		location.reload();
+	});
+}
+
+$('login').addEventListener('submit', async (event) => {
+	event.preventDefault();
+	$('wrong').textContent = '';
+	$('open').disabled = true;
+	try {
+		const file = await get(HISTORY).catch(() => null);
+		if (!file) {
+			$('wrong').textContent = 'The numbers could not be loaded. Try again in a minute.';
+			return;
+		}
+		const key = await openKey(file, $('password').value).catch(() => null);
+		if (!key) {
+			$('wrong').textContent = 'Wrong password.';
+			$('password').select();
+			return;
+		}
+		const history = await openHistory(file, key);
+		sessionStorage.setItem('stats-key', key);
+		await show(history);
+	} finally {
+		$('open').disabled = false;
+	}
+});
+
+$('lock').addEventListener('click', () => {
+	sessionStorage.removeItem('stats-key');
+	location.reload();
+});

@@ -30,6 +30,9 @@ jobs:
           fi
 
       - run: node .github/scripts/save-downloads.mjs stats-branch/downloads.json
+        env:
+          STATS_KEY: ${{ secrets.STATS_KEY }}
+          STATS_PASSWORD: ${{ secrets.STATS_PASSWORD }}
 
       - name: Save
         working-directory: stats-branch
@@ -38,8 +41,9 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Save download count"
-          git push origin HEAD:stats
+          # One commit that gets replaced: the file already holds the whole history.
+          git commit --amend -m "Save download count" 2>/dev/null || git commit -m "Save download count"
+          git push --force origin HEAD:stats
 
       # GitHub pauses schedules after 60 days without commits; this keeps it on.
       - run: gh workflow enable downloads.yml

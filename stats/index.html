@@ -12,10 +12,21 @@
 	<main class="stats wrap">
 		<div class="stats-top">
 			<a href="../"><img src="../images/logo.webp" width="1100" height="479" alt="D4AN Textures, back to the site"></a>
-			<strong id="updated" role="status">Loading…</strong>
+			<strong id="updated" role="status"></strong>
 		</div>
 
-		<section class="board dark">
+		<form class="board dark" id="login">
+			<h1>Admin</h1>
+			<input type="text" name="username" value="admin" autocomplete="username" hidden>
+			<label for="password">Password</label>
+			<div class="login-row">
+				<input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
+				<button type="submit" id="open">Open</button>
+			</div>
+			<p class="wrong" id="wrong" role="alert"></p>
+		</form>
+
+		<section class="board dark" id="board" hidden>
 			<h1>Downloads</h1>
 			<dl class="numbers">
 				<div><dd id="total">–</dd><dt>in total</dt></div>
@@ -42,8 +53,9 @@
 			</table>
 
 			<p class="note" id="note"></p>
+			<button type="button" class="plain" id="lock">Lock</button>
 		</section>
 	</main>
-	<script src="stats.js"></script>
+	<script type="module" src="stats.js"></script>
 </body>
 </html>

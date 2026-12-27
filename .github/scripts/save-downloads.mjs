@@ -1,11 +1,14 @@
-// Adds the current download total to downloads.json when it has changed.
+// Adds the current download total to the encrypted history when it has changed.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { lock, openHistory, openKey } from '../../stats/vault.mjs';
 
 const file = process.argv[2];
-const headers = { 'User-Agent': 'd4antextures-stats', Accept: 'application/vnd.github+json' };
-if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+const { STATS_KEY, STATS_PASSWORD, GITHUB_TOKEN, RELEASES_URL } = process.env;
+if (!STATS_KEY || !STATS_PASSWORD) throw new Error('Set the STATS_KEY and STATS_PASSWORD secrets first');
 
-const response = await fetch('https://api.github.com/repos/d4anw/D4AN-Textures/releases?per_page=100', { headers });
+const headers = { 'User-Agent': 'd4antextures-stats', Accept: 'application/vnd.github+json' };
+if (GITHUB_TOKEN) headers.Authorization = `Bearer ${GITHUB_TOKEN}`;
+const response = await fetch(RELEASES_URL || 'https://api.github.com/repos/d4anw/D4AN-Textures/releases?per_page=100', { headers });
 if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
 
 const total = (await response.json())
@@ -13,18 +16,27 @@ const total = (await response.json())
 	.filter((asset) => /\.exe$/i.test(asset.name))
 	.reduce((sum, asset) => sum + asset.download_count, 0);
 
-let data;
+let saved = null;
 try {
-	data = JSON.parse(readFileSync(file, 'utf8'));
+	saved = JSON.parse(readFileSync(file, 'utf8'));
 } catch (error) {
 	if (error.code !== 'ENOENT') throw error;
-	data = { points: [] };
 }
 
-if (data.points.at(-1)?.total === total) {
-	console.log(`Still ${total}`);
+let history = { points: [] };
+let samePassword = false;
+if (saved?.points) {
+	history = saved; // from before there was a password
+} else if (saved) {
+	history = await openHistory(saved, STATS_KEY);
+	samePassword = await openKey(saved, STATS_PASSWORD).then(() => true, () => false);
+}
+
+const changed = history.points.at(-1)?.total !== total;
+if (changed) history.points.push({ time: new Date().toISOString(), total });
+if (changed || !samePassword) {
+	writeFileSync(file, JSON.stringify(await lock(history, STATS_KEY, STATS_PASSWORD)));
+	console.log('Saved');
 } else {
-	data.points.push({ time: new Date().toISOString(), total });
-	writeFileSync(file, JSON.stringify(data));
-	console.log(`Now ${total}`);
+	console.log('Nothing new');
 }
