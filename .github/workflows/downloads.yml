@@ -1,0 +1,47 @@
+name: Save download count
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: downloads
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # The numbers live on their own branch, so saving them never rebuilds the site.
+      - name: Open the stats branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/stats; then
+            git fetch origin stats
+            git worktree add stats-branch origin/stats
+          else
+            git worktree add --orphan -b stats stats-branch
+          fi
+
+      - run: node .github/scripts/save-downloads.mjs stats-branch/downloads.json
+
+      - name: Save
+        working-directory: stats-branch
+        run: |
+          git add downloads.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save download count"
+          git push origin HEAD:stats
+
+      # GitHub pauses schedules after 60 days without commits; this keeps it on.
+      - run: gh workflow enable downloads.yml
+        env:
+          GH_TOKEN: ${{ github.token }}

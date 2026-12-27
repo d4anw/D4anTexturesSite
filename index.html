@@ -1,119 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D4anTextures | Home</title>
-    <link rel="stylesheet" href="styling/stylesheet.css">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-50Z2363Q9F"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-50Z2363Q9F');
-    </script>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>D4AN Textures for Stumble Cups</title>
+	<meta name="description" content="Texture packs, custom skin looks and your own map colours for Stumble Cups on Windows, in one download.">
+	<meta name="theme-color" content="#ff9628">
+	<meta property="og:title" content="D4AN Textures for Stumble Cups">
+	<meta property="og:description" content="Texture packs, custom skin looks and your own map colours, in one download.">
+	<meta property="og:image" content="https://d4antextures.site/images/share.png">
+	<meta property="og:url" content="https://d4antextures.site/">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" type="image/png" href="images/favicon.png">
+	<link rel="stylesheet" href="style.css">
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-50Z2363Q9F"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-50Z2363Q9F');
+	</script>
 </head>
 <body>
-    <div id="site-header"></div>
+	<main>
+		<section class="hero">
+			<div class="wrap">
+				<div>
+					<h1><img class="logo" src="images/logo.webp" width="1100" height="479" alt="D4AN Textures"></h1>
+					<p class="lead">Change how Stumble Cups looks. Every pack and skin is in one app, and you can colour the maps yourself.</p>
+					<a class="download" id="download" href="https://github.com/d4anw/D4AN-Textures/releases/latest/download/D4anTextures.exe">Download</a>
+					<p class="facts">Windows, <span id="version">v1.0</span>, 61 MB, free</p>
+				</div>
+				<div>
+					<div class="shot" id="shot">
+						<img class="on" src="images/pack-red.webp" alt="Block Dash with a dark red floor, red grid lines and a red sky">
+						<img src="images/pack-number-1.webp" alt="Block Dash with a navy floor, white grid lines and a dark blue city" loading="lazy">
+						<img src="images/pack-black-white.webp" alt="Block Dash in black with white grid lines and a white city" loading="lazy">
+						<img src="images/pack-potato.webp" alt="Block Dash with a plain purple floor and a flat magenta sky" loading="lazy">
+					</div>
+					<div class="choices" id="choices" role="group" aria-label="Texture pack to preview">
+						<button type="button" aria-pressed="true">Red</button>
+						<button type="button" aria-pressed="false">#1 Pack</button>
+						<button type="button" aria-pressed="false">Black &amp; White</button>
+						<button type="button" aria-pressed="false">Potato</button>
+					</div>
+				</div>
+			</div>
+		</section>
 
-    <main>
-        <section class="hero">
-            <div class="container hero-content">
-                <p class="tag">Texture Downloads</p>
-                <h1>Choose Your Download</h1>
-                <p>
-                    Pick the texture pack that fits your style. Every pack is listed below in easy-to-use
-                    blocks with direct download buttons.
-                </p>
-            </div>
-        </section>
+		<section class="make dark">
+			<div class="wrap">
+				<img src="images/make-your-own.webp" width="992" height="566" loading="lazy" alt="The Make your own screen: a preview of Block Dash above a colour for each part of the map">
+				<div>
+					<h2>Make your own</h2>
+					<p>Pick a colour for the blocks, floor, lines and sky, and watch the preview change. It works on Block Dash, Block Dash Legendary, Laser Tracer and Lava Land.</p>
+					<p>You can also start from one of the packs and only change the parts you want.</p>
+				</div>
+			</div>
+		</section>
 
-        <section class="section">
-            <div class="container">
-                <h2 class="section-title">Apps</h2>
-                <article class="card featured">
-                    <img class="featured-media" src="images/home/D4anShade.png" alt="D4anShade logo">
-                    <div class="featured-info">
-                        <span class="badge">New</span>
-                        <h3>D4anShade</h3>
-                        <p>
-                            Make your game brighter and more colourful. Adjust brightness, contrast and vibrance,
-                            only while you're in game or everywhere, with no input lag.
-                        </p>
-                        <ul class="featured-list">
-                            <li>Turn it on and off in game with Ctrl + Alt + V</li>
-                            <li>Runs quietly in the tray</li>
-                            <li>No install needed</li>
-                        </ul>
-                        <div class="card-actions">
-                            <a class="btn" href="https://github.com/d4anw/D4anShade/releases/latest/download/D4anShade.exe" aria-label="Download D4anShade for Windows">Download for Windows</a>
-                            <a class="btn btn-secondary" href="https://github.com/d4anw/D4anShade" target="_blank" rel="noopener" aria-label="Open D4anShade on GitHub">View on GitHub</a>
-                        </div>
-                        <p class="featured-note">Windows 10 and 11 · 68 MB</p>
-                    </div>
-                </article>
-            </div>
-        </section>
+		<section class="skins">
+			<div class="wrap">
+				<h2>New looks for your skins</h2>
+				<p>Pick a skin you have and give it a custom look. Only you see it.</p>
+				<ul class="lineup">
+					<li><img src="images/skin-adidas.webp" width="308" height="386" loading="lazy" alt=""><span>Adidas Boxer</span></li>
+					<li><img src="images/skin-chrome-hearts.webp" width="308" height="386" loading="lazy" alt=""><span>Chrome Hearts</span></li>
+					<li><img src="images/skin-lv.webp" width="308" height="386" loading="lazy" alt=""><span>LV Boxer</span></li>
+					<li><img src="images/skin-nike.webp" width="308" height="386" loading="lazy" alt=""><span>Nike Boxer</span></li>
+					<li><img src="images/skin-oliver-kaan.webp" width="270" height="386" loading="lazy" alt=""><span>Oliver Kaan</span></li>
+				</ul>
+			</div>
+		</section>
 
-        <section class="section">
-            <div class="container">
-                <h2 class="section-title">0.73 Texture packs</h2>
-                <div class="card-grid">
-                    <article class="card card-pack">
-                        <img class="card-media" src="images/home/FirstTexturePack.png" alt="#1 Texture Pack preview">
-                        <h3>#1 Texture Pack</h3>
-                        <p>Navy blue theme with clean details.</p>
-                        <div class="card-actions">
-                            <a class="btn" href="pages/packs/pack-1" aria-label="Open #1 Texture Pack page">View Pack</a>
-                            <a class="btn btn-secondary" href="downloads/FirstTexturePack.exe" download="FirstTexturePack.exe" aria-label="Download #1 Texture Pack">Quick Download</a>
-                        </div>
-                    </article>
+		<section class="how">
+			<div class="wrap">
+				<h2>How to use it</h2>
+				<ol class="steps">
+					<li>
+						<h3>Open the app</h3>
+						<p>Run D4anTextures.exe. There is nothing to install.</p>
+					</li>
+					<li>
+						<h3>Find your game</h3>
+						<p>Click Locate game folder and pick the folder with Stumble Cups.exe in it.</p>
+					</li>
+					<li>
+						<h3>Pick what you want</h3>
+						<p>Tick a pack, choose a skin look, or make your own.</p>
+					</li>
+					<li>
+						<h3>Apply to game</h3>
+						<p>Close Stumble Cups first. It takes about half a minute.</p>
+					</li>
+				</ol>
+				<div class="help">
+					<div>
+						<h3>Windows blocks the file?</h3>
+						<p>Right-click D4anTextures.exe, open Properties, tick Unblock at the bottom and click OK. If you see "Windows protected your PC", click More info, then Run anyway.</p>
+					</div>
+					<div>
+						<h3>Want the normal look back?</h3>
+						<p>Click Restore original. The app replaces two of the game's files, data.unity3d and GameAssembly.dll, and keeps your own copies to put back.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
 
-                    <article class="card card-pack">
-                        <img class="card-media" src="images/home/Black&WhiteTexturePack.png" alt="Black and white pack preview">
-                        <h3>Black & White pack</h3>
-                        <p>Classic black and white theme with high contrast visuals.</p>
-                        <div class="card-actions">
-                            <a class="btn" href="pages/packs/pack-black-white" aria-label="Open Black and White Pack page">View Pack</a>
-                            <a class="btn btn-secondary" href="downloads/BlackAndWhiteTexture.exe" download="BlackAndWhiteTexture.exe" aria-label="Download Black and White Pack">Quick Download</a>
-                        </div>
-                    </article>
+	<footer>
+		<div class="wrap">
+			<p>D4AN Textures</p>
+			<a href="https://discord.com/invite/d4antxt">Discord</a>
+			<a href="https://www.twitch.tv/d4ansg">Twitch</a>
+			<a href="https://www.tiktok.com/@d4anw">TikTok</a>
+		</div>
+	</footer>
 
-                    <article class="card card-pack">
-                        <img class="card-media" src="images/home/PotatoTexturePack.png" alt="Potato texture pack preview">
-                        <h3>Potato Texture Pack</h3>
-                        <p>Lower graphics for better performance.</p>
-                        <div class="card-actions">
-                            <a class="btn" href="pages/packs/pack-potato" aria-label="Open Potato Texture Pack page">View Pack</a>
-                            <a class="btn btn-secondary" href="downloads/PotatoTexturePack.exe" download="PotatoTexturePack.exe" aria-label="Download Potato Texture Pack">Quick Download</a>
-                        </div>
-                    </article>
+	<script>
+		const shots = [...document.querySelectorAll('#shot img')];
+		const choices = [...document.querySelectorAll('#choices button')];
+		function show(index) {
+			shots.forEach((img, i) => {
+				img.classList.toggle('on', i === index);
+				img.setAttribute('aria-hidden', i !== index);
+			});
+			choices.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+		}
+		choices.forEach((button, i) => button.addEventListener('click', () => show(i)));
+		show(0);
 
-                    <article class="card card-pack">
-                        <img class="card-media" src="images/home/RedTexturePack.png" alt="Red Texture Pack preview">
-                        <h3>Red Texture Pack</h3>
-                        <p>Bold red theme with vibrant textures.</p>
-                        <div class="card-actions">
-                            <a class="btn" href="pages/packs/pack-red" aria-label="Open Red Texture Pack page">View Pack</a>
-                            <a class="btn btn-secondary" href="downloads/RedTexturePack.exe" download="RedTexturePack.exe" aria-label="Download Red Texture Pack">Quick Download</a>
-                        </div>
-                    </article>
-                </div>
+		document.getElementById('download').addEventListener('click', () => {
+			gtag('event', 'app_download', { file_name: 'D4anTextures.exe' });
+		});
 
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-wrap">
-            <p>2026 D4anTextures. All rights reserved.</p>
-            <a class="btn btn-small" href="pages/showcase/overview/">View Showcase</a>
-        </div>
-    </footer>
-
-    <script src="scripts/site-header-template.js?v=2" defer></script>
-    <script src="scripts/header-loader.js?v=2" defer data-header-loader data-prefix="" data-active="home"></script>
+		fetch('https://raw.githubusercontent.com/d4anw/D4AN-Textures/main/version.json')
+			.then((r) => r.ok ? r.json() : null)
+			.then((news) => { if (news) document.getElementById('version').textContent = 'v' + news.version; })
+			.catch(() => {});
+	</script>
 </body>
 </html>

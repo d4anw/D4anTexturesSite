@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Downloads | D4AN Textures</title>
+	<meta name="robots" content="noindex">
+	<link rel="icon" type="image/png" href="../images/favicon.png">
+	<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+	<main class="stats wrap">
+		<div class="stats-top">
+			<a href="../"><img src="../images/logo.webp" width="1100" height="479" alt="D4AN Textures, back to the site"></a>
+			<strong id="updated" role="status">Loading…</strong>
+		</div>
+
+		<section class="board dark">
+			<h1>Downloads</h1>
+			<dl class="numbers">
+				<div><dd id="total">–</dd><dt>in total</dt></div>
+				<div><dd id="today">–</dd><dt>today</dt></div>
+				<div><dd id="week">–</dd><dt>last 7 days</dt></div>
+				<div><dd id="month">–</dd><dt>last 30 days</dt></div>
+			</dl>
+
+			<h2>Per day, last 30 days</h2>
+			<div class="chart" id="chart"></div>
+			<div class="axis"><span id="from"></span><span>Today</span></div>
+			<details>
+				<summary>Show as a table</summary>
+				<table>
+					<thead><tr><th>Day</th><th>Downloads</th></tr></thead>
+					<tbody id="days"></tbody>
+				</table>
+			</details>
+
+			<h2>Per version</h2>
+			<table>
+				<thead><tr><th>Version</th><th>Released</th><th>Downloads</th></tr></thead>
+				<tbody id="versions"></tbody>
+			</table>
+
+			<p class="note" id="note"></p>
+		</section>
+	</main>
+	<script src="stats.js"></script>
+</body>
+</html>
