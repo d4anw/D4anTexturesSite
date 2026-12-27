@@ -12,7 +12,7 @@
 	<meta property="og:url" content="https://d4antextures.site/">
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" type="image/png" href="images/favicon.png">
-	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="style.css?v=7">
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-50Z2363Q9F"></script>
 	<script>
 		window.dataLayer = window.dataLayer || [];
@@ -25,32 +25,18 @@
 	<main>
 		<section class="hero">
 			<div class="wrap">
-				<div>
+				<div class="intro">
 					<h1><img class="logo" src="images/logo.webp" width="1100" height="479" alt="D4AN Textures"></h1>
 					<p class="lead">Change how Stumble Cups looks. Every pack and skin is in one app, and you can colour the maps yourself.</p>
 					<a class="download" id="download" href="https://github.com/d4anw/D4AN-Textures/releases/latest/download/D4anTextures.exe">Download</a>
 					<p class="facts">Windows, <span id="version">v1.2</span>, 61 MB, free</p>
-				</div>
-				<div>
-					<div class="shot" id="shot">
-						<img class="on" src="images/pack-red-2.webp" alt="Block Dash with a dark red floor, red grid lines and a red sky">
-						<img src="images/pack-number-1.webp" alt="Block Dash with a navy floor, white grid lines and a dark blue city" loading="lazy">
-						<img src="images/pack-black-white.webp" alt="Block Dash in black with white grid lines and a white city" loading="lazy">
-						<img src="images/pack-potato.webp" alt="Block Dash with a plain purple floor and a flat magenta sky" loading="lazy">
-					</div>
-					<div class="choices" id="choices" role="group" aria-label="Texture pack to preview">
-						<button type="button" aria-pressed="true">Red</button>
-						<button type="button" aria-pressed="false">#1 Pack</button>
-						<button type="button" aria-pressed="false">Black &amp; White</button>
-						<button type="button" aria-pressed="false">Potato</button>
-					</div>
 				</div>
 			</div>
 		</section>
 
 		<section class="make dark">
 			<div class="wrap">
-				<img src="images/make-your-own.webp" width="992" height="566" loading="lazy" alt="The Make your own screen: a preview of Block Dash above a colour for each part of the map">
+				<img src="images/make-your-own.webp" width="992" height="566" alt="The Make your own screen: a preview of Block Dash above a colour for each part of the map">
 				<div>
 					<h2>Make your own</h2>
 					<p>Pick a colour for the blocks, floor, lines and sky, and watch the preview change. It works on Block Dash, Block Dash Legendary, Laser Tracer and Lava Land.</p>
@@ -59,22 +45,42 @@
 			</div>
 		</section>
 
+		<section class="packs">
+			<div class="wrap">
+				<div class="shot" id="shot">
+					<img class="on" src="images/pack-red-2.webp" alt="Block Dash with a dark red floor, red grid lines and a red sky">
+					<img src="images/pack-number-1.webp" alt="Block Dash with a navy floor, white grid lines and a dark blue city" loading="lazy">
+					<img src="images/pack-black-white.webp" alt="Block Dash in black with white grid lines and a white city" loading="lazy">
+					<img src="images/pack-potato.webp" alt="Block Dash with a plain purple floor and a flat magenta sky" loading="lazy">
+				</div>
+				<div class="choices" id="choices" role="group" aria-label="Texture pack to preview">
+					<button type="button" aria-pressed="true">Red</button>
+					<button type="button" aria-pressed="false">#1 Pack</button>
+					<button type="button" aria-pressed="false">Black &amp; White</button>
+					<button type="button" aria-pressed="false">Potato</button>
+				</div>
+			</div>
+		</section>
+
 		<section class="skins">
 			<div class="wrap">
 				<h2>New looks for your skins</h2>
 				<p>Pick a skin you have and give it a custom look. Only you see it.</p>
+			</div>
+			<div class="belt">
 				<ul class="lineup">
-					<li><img src="images/skin-adidas.webp" width="308" height="386" loading="lazy" alt=""><span>Adidas Boxer</span></li>
-					<li><img src="images/skin-chrome-hearts.webp" width="308" height="386" loading="lazy" alt=""><span>Chrome Hearts</span></li>
-					<li><img src="images/skin-lv.webp" width="308" height="386" loading="lazy" alt=""><span>LV Boxer</span></li>
-					<li><img src="images/skin-nike.webp" width="308" height="386" loading="lazy" alt=""><span>Nike Boxer</span></li>
-					<li><img src="images/skin-oliver-kaan.webp" width="270" height="386" loading="lazy" alt=""><span>Oliver Kaan</span></li>
+					<li><img src="images/skin-adidas.webp" width="308" height="386" alt=""><span>Adidas Boxer</span></li>
+					<li><img src="images/skin-chrome-hearts.webp" width="308" height="386" alt=""><span>Chrome Hearts</span></li>
+					<li><img src="images/skin-lv.webp" width="308" height="386" alt=""><span>LV Boxer</span></li>
+					<li><img src="images/skin-nike.webp" width="308" height="386" alt=""><span>Nike Boxer</span></li>
+					<li><img src="images/skin-oliver-kaan.webp" width="270" height="386" alt=""><span>Oliver Kaan</span></li>
 				</ul>
 			</div>
 		</section>
 
 		<section class="how">
 			<div class="wrap">
+				<div>
 				<h2>How to use it</h2>
 				<ol class="steps">
 					<li>
@@ -94,6 +100,7 @@
 						<p>Close Stumble Cups first. It takes about half a minute.</p>
 					</li>
 				</ol>
+				</div>
 				<div class="help">
 					<div>
 						<h3>Windows blocks the file?</h3>
@@ -129,6 +136,16 @@
 		}
 		choices.forEach((button, i) => button.addEventListener('click', () => show(i)));
 		show(0);
+
+		// The skins slide by without an end: the row twice, moving one row's width.
+		const lineup = document.querySelector('.lineup');
+		const skins = [...lineup.children];
+		skins.forEach((skin) => {
+			const copy = skin.cloneNode(true);
+			copy.setAttribute('aria-hidden', 'true');
+			lineup.append(copy);
+		});
+		lineup.classList.add('moving');
 
 		document.getElementById('download').addEventListener('click', () => {
 			gtag('event', 'app_download', { file_name: 'D4anTextures.exe' });

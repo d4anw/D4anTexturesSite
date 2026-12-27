@@ -83,27 +83,32 @@ a {
 
 /* First screen */
 .hero {
-	min-height: min(100svh, 860px);
-	display: grid;
-	align-items: center;
-	padding-block: 48px;
+	padding-block: 40px 56px;
 }
 
-.hero .wrap {
+.intro {
 	display: grid;
-	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-	gap: clamp(32px, 5vw, 72px);
-	align-items: center;
+	justify-items: center;
+	text-align: center;
+}
+
+.packs {
+	padding-top: clamp(56px, 8vw, 96px);
+}
+
+.packs .wrap {
+	max-width: 1040px;
 }
 
 .logo {
-	width: 100%;
+	width: min(430px, 78vw);
 	height: auto;
 }
 
 .lead {
-	margin-top: 26px;
-	max-width: 34ch;
+	margin-top: 22px;
+	max-width: 46ch;
+	text-wrap: balance;
 	font-size: 1.25rem;
 	line-height: 1.45;
 	font-weight: 600;
@@ -163,8 +168,9 @@ a {
 .choices {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: center;
 	gap: 10px;
-	margin-top: 16px;
+	margin-top: 18px;
 }
 
 .choices button {
@@ -194,7 +200,7 @@ a {
 }
 
 .make {
-	padding-block: clamp(64px, 9vw, 112px);
+	padding-block: clamp(56px, 7vw, 88px);
 }
 
 .make .wrap {
@@ -228,20 +234,30 @@ a {
 	font-weight: 600;
 }
 
-.lineup {
-	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-	gap: clamp(8px, 2vw, 28px);
-	align-items: end;
+.belt {
 	margin-top: 40px;
+	overflow-x: auto;
+}
+
+.lineup {
+	--skin: clamp(140px, 19vw, 340px);
+	display: flex;
+	width: max-content;
 	padding: 0;
 	list-style: none;
 }
 
+/* Five skins take up the screen plus one skin, so a skin is gone before it comes back. */
+.lineup li {
+	flex: none;
+	width: max(var(--skin) + 12px, (100vw + var(--skin)) / 5);
+}
+
 .lineup img {
-	height: clamp(150px, 21vw, 270px);
-	width: auto;
+	height: calc(var(--skin) * 1.08);
+	width: var(--skin);
 	margin-inline: auto;
+	object-fit: contain;
 }
 
 .lineup span {
@@ -251,24 +267,46 @@ a {
 	font: 400 1.15rem/1.15 var(--display);
 }
 
+.belt:has(.moving) {
+	overflow: hidden;
+}
+
+.lineup.moving {
+	animation: slide 24s linear infinite;
+}
+
+.belt:hover .lineup {
+	animation-play-state: paused;
+}
+
+@keyframes slide {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
 /* How to */
 .how {
 	padding-block: clamp(64px, 9vw, 104px);
 }
 
+.how .wrap {
+	display: grid;
+	grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+	gap: clamp(32px, 5vw, 72px);
+	align-items: center;
+}
+
 .steps {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 32px;
-	margin-top: 32px;
+	gap: 22px;
+	margin-top: 28px;
 	list-style: none;
 	counter-reset: step;
 }
 
 .steps li {
 	counter-increment: step;
-	padding-top: 18px;
-	border-top: var(--edge) solid var(--black);
 }
 
 .steps h3 {
@@ -280,15 +318,13 @@ a {
 }
 
 .steps p {
-	margin-top: 8px;
+	margin-top: 4px;
 }
 
 .help {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 20px clamp(32px, 5vw, 72px);
-	margin-top: 56px;
-	padding: 32px;
+	gap: 28px;
+	padding: 36px;
 	border-radius: 24px;
 	background: var(--panel);
 	color: var(--muted);
@@ -333,6 +369,7 @@ footer p {
 
 .lost img {
 	width: min(420px, 80vw);
+	height: auto;
 	margin-bottom: 28px;
 }
 
@@ -556,22 +593,12 @@ footer p {
 
 @media (max-width: 900px) {
 	.hero {
-		min-height: 0;
-		padding-block: 32px 56px;
+		padding-block: 28px 44px;
 	}
 
-	.hero .wrap,
 	.make .wrap,
-	.help {
+	.how .wrap {
 		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.logo {
-		max-width: 420px;
-	}
-
-	.steps {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.numbers {
@@ -590,26 +617,8 @@ footer p {
 	}
 
 	.download {
-		display: block;
+		justify-self: stretch;
 		text-align: center;
-	}
-
-	.lineup {
-		grid-template-columns: repeat(6, minmax(0, 1fr));
-		row-gap: 28px;
-	}
-
-	.lineup li {
-		grid-column: span 2;
-	}
-
-	.lineup li:nth-child(4) {
-		grid-column: 2 / span 2;
-	}
-
-	.steps {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 26px;
 	}
 
 	.help {
@@ -622,6 +631,18 @@ footer p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.belt:has(.moving) {
+		overflow-x: auto;
+	}
+
+	.lineup.moving {
+		animation: none;
+	}
+
+	.lineup [aria-hidden] {
+		display: none;
+	}
+
 	* {
 		transition: none !important;
 	}
