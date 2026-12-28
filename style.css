@@ -281,7 +281,7 @@ a {
 }
 
 .lineup.moving {
-	animation: slide 40s linear infinite;
+	animation: slide 67s linear infinite;
 }
 
 .belt:hover .lineup {
