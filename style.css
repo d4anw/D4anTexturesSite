@@ -218,6 +218,20 @@ a {
 	align-items: center;
 }
 
+.make .wrap + .wrap {
+	margin-top: clamp(48px, 6vw, 80px);
+}
+
+@media (min-width: 901px) {
+	.make .wrap + .wrap {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+	}
+
+	.make .wrap + .wrap img {
+		order: 1;
+	}
+}
+
 .make img {
 	width: 100%;
 	height: auto;
